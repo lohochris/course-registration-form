@@ -1,0 +1,63 @@
+/* Global smooth UI reset */
+:root {
+  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color: #1a1a1a;
+  background-color: #f0f2f5; /* Soft premium background */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove default margins */
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f0f2f5;  /* Clean light background */
+}
+
+/* Links */
+a {
+  font-weight: 500;
+  color: #0066ff;
+  text-decoration: none;
+}
+a:hover {
+  color: #004FCC;
+}
+
+/* Headings */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-align: center;
+  color: #1d3557;
+}
+
+h2 {
+  color: #1d3557;
+}
+
+/* Button base style (your Premium UI overrides this) */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+/* Light mode support */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #1a1a1a;
+    background-color: #f0f2f5;
+  }
+}

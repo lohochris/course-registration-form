@@ -1,0 +1,158 @@
+/* Global layout */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: linear-gradient(135deg, #dfe9f3, #ffffff);
+}
+
+/* Center everything */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* WRAPS heading + form */
+.content-wrapper {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Form card */
+.premium-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0px 20px 45px rgba(0, 0, 0, 0.15);
+
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Title */
+.premium-title {
+  text-align: center;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #1d3557;
+  margin-bottom: 25px;
+}
+
+/* Floating label group */
+.input-group {
+  position: relative;
+  margin-top: 25px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 14px 12px;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.25);
+}
+
+/* Labels */
+.input-group label,
+.select-label {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  font-size: 15px;
+  color: #6b7280;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+/* Floating effect */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group select:focus + .select-label,
+.input-group select:not([value=""]) + .select-label {
+  top: -10px;
+  left: 10px;
+  font-size: 12px;
+  background: white;
+  padding: 0 4px;
+  color: #007bff;
+}
+
+/* Submit button */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 35px;
+  background: #007bff;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: #cbd5e1;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* Error message */
+.error {
+  color: #e63946;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Success Toast */
+.toast {
+  position: fixed;        /* This was the fix — stays on top */
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: #38a169;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+
+  animation: slideDown 0.4s ease;
+  z-index: 9999;   /* ALWAYS ON TOP */
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -15px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
